@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hayvan Sesleri</title>
+<meta name="claude:search" content="Beş hayvanın adına dokununca 10 saniyelik videosunu oynatan Türkçe bir sayfa. İnek, kuzu, köpek, horoz ve kuş için büyük, renkli düğmeler vardır.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap');
+:root{color-scheme:light;--bg:#eaf6ff;--ink:#14324a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10202e;--ink:#eaf6ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10202e;--ink:#eaf6ff}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo 2',system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:20px}
+h1{text-align:center;font-size:2rem;margin:0 0 16px}
+button{display:flex;align-items:center;gap:20px;width:100%;margin-bottom:14px;padding:12px 24px;border:4px solid transparent;border-radius:24px;font:800 2rem 'Baloo 2',system-ui,sans-serif;color:#14324a;cursor:pointer}
+button span{font-size:3rem}
+button.on{border-color:var(--ink);transform:scale(1.03)}
+button:focus-visible{outline:4px solid var(--ink)}
+button img{width:80px;height:80px;border-radius:16px;object-fit:cover}
+#v iframe{display:block;width:100%;max-width:300px;height:420px;margin:0 auto 14px;border:0;border-radius:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Sesini dinle</h1>
+<button data-a="inek" style="background:#ffd6e0"><img src="https://i.ytimg.com/vi/OXpnF4ZeN1g/hqdefault.jpg" alt="">İnek</button>
+<button data-a="kuzu" style="background:#fff"><img src="https://i.ytimg.com/vi/BVH7K2JxrZ4/hqdefault.jpg" alt="">Kuzu</button>
+<button data-a="kopek" style="background:#ffe2b8"><img src="https://i.ytimg.com/vi/G-g2cmDBiIU/hqdefault.jpg" alt="">Köpek</button>
+<button data-a="horoz" style="background:#ffb4a2"><img src="https://i.ytimg.com/vi/9VMRnA-0ato/hqdefault.jpg" alt="">Horoz</button>
+<button data-a="kus" style="background:#c9efc7"><img src="https://i.ytimg.com/vi/_IZUpu3wCA0/hqdefault.jpg" alt="">Kuş</button>
+</main>
+<script>
+const ids={"inek": "OXpnF4ZeN1g", "kuzu": "BVH7K2JxrZ4", "kopek": "G-g2cmDBiIU", "horoz": "9VMRnA-0ato", "kus": "_IZUpu3wCA0"};
+const box=document.createElement('div');box.id='v';
+const buttons=document.querySelectorAll('button');
+let timer;
+function stop(){clearTimeout(timer);box.innerHTML='';buttons.forEach(b=>b.classList.remove('on'));}
+buttons.forEach(b=>b.onclick=()=>{
+  stop();
+  b.classList.add('on');
+  const f=document.createElement('iframe');
+  f.title=b.textContent.trim()+' sesi';
+  f.allow='autoplay; encrypted-media';
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  f.src='https://www.youtube.com/embed/'+ids[b.dataset.a]+'?autoplay=1&start=0&end=10&playsinline=1&rel=0';
+  b.after(box);box.appendChild(f);
+  box.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>
